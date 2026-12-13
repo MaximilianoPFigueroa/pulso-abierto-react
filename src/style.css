@@ -1,0 +1,393 @@
+
+/*Define la tipografía, los colores reutilizables y el aspecto general de la página*/
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #172bfa;
+  background: #f4f7fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --navy: #102438;
+  --teal: #087f70;
+  --muted: #617284;
+  --border: #dce5ec;
+  --surface: #ffffff;
+}
+
+/*Incluye bordes y relleno dentro del tamaño de cada elemento.*/
+*{
+  box-sizing: border-box;
+}
+
+/*Ajustes básicos para evitar desbordes y permitir desplazamiento suave*/
+html{
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-wrap: anywhere;
+}
+/*Los controles heredan la tipografía definida para la página.*/
+button,
+a {
+  font: inherit;
+}
+/* Estilos comunes de los botones y sus estados de interacción.*/
+button {
+  min-height: 48px;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--teal);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+button:hover:not(:disabled){
+  background: #06685d;
+}
+button:active:not(:disabled){
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+/* Apariencia de los enlaces y del indicador visible al navegar con teclado*/
+a {
+  color: #087f70;
+  text-underline-offset: 3px;
+}
+:focus-visible{
+  outline: 3px solid #f0a52b;
+  outline-offset: 4px;
+}
+
+/*Respeta al atributo hidden aunque otros estiloos indiquen mostrar el elemento.*/
+[hidden] {
+  display: none !important;
+}
+/*Centra el contenido y limita su ancho máximo.*/
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/*Encabezado superior, marca y etiqueta institucional.*/
+
+.site-header {
+  background: var(--navy);
+  color: white;
+}
+.header-content {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #65e6c2;
+  color: var(--navy);
+  font-size: 0.85rem;
+}
+
+.header-label {
+  margin: 0;
+  color: #c4d4e2;
+  font-size: 0.9rem;
+}
+
+/*Presentación principal y texto introductorio */
+.main-content {
+  padding-block: 58px 72px;
+}
+
+.intro {
+  max-width: 720px;
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12rem;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.intro-text {
+  max-width: 620px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+/*Panel para iniciar la consulta y mostrar su estado o la opción de reintento */
+
+.query-panel {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgb(16 36 56 / 5%);
+}
+
+.query-panel h2,
+.results-section h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.query-panel > div:first-child p {
+  margin: 18px 0 0;
+  color: #41566a;
+  line-height: 1.6;
+}
+
+.status-message {
+  margin: 18px 0 0;
+  color: #41566a;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.recovery-actions {
+  margin-top: 14px;
+}
+
+.secondary-button {
+  border: 1px solid #b9cbd5;
+  background: white;
+  color: var(--navy);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #edf4f7;
+}
+
+/* Encabezado de resultados, indicador de moneda y cuadrícula de tarjetas  */
+.results-section {
+  margin-top: 48px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.currency-label {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  color: #41566a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.crypto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/*Diseño de cada tarjeta con el nombre, símbolo y precio de una moneda*/
+.crypto-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(16 36 56 / 4%);
+}
+
+.crypto-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.crypto-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #e5f5f0;
+  color: #087f70;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.crypto-name {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.crypto-ticker {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.crypto-price-label {
+  margin: 28px 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.crypto-price {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+/*Mensaje que ocupa todo el ancho cuando no hay cotizaciones para mostrar. */
+.empty-message {
+  grid-column: 1 / -1;
+  padding: 28px;
+  border: 1px dashed #b9cbd5;
+  border-radius: 14px;
+  background: white;
+  color: #41566a;
+  line-height: 1.6;
+}
+
+/*Pie de pagina con fuente de datos e informacion del proyecto.*/
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-block: 24px;
+}
+
+.footer-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/*En pantallas medianas, reduce el numero de columnas y algunos espacios.*/
+@media (max-width: 760px) {
+  .main-content {
+    padding-block: 40px 52px;
+  }
+
+  .crypto-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*En móviles, apila el contenido y adapta controles y tarjetas al ancho. */
+
+@media (max-width: 520px) {
+  .container {
+    width: min(100% - 28px, 1120px);
+  }
+  .header-content {
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+
+  .header-label {
+    width: 100%;
+    font-size: 0.8rem;
+  }
+  
+  .intro {
+    margin-bottom: 26px;
+  }
+
+  .query-panel {
+    padding: 20px;
+  }
+
+  #price-form button {
+    width: 100%;
+  }
+
+  .crypto-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crypto-card {
+    padding: 22px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+}
+
+/* Reduce las animaciones si el usuario indicó preferencia por menos movimiento. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
